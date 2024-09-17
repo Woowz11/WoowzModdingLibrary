@@ -23,21 +23,31 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.slf4j.Logger;
+import org.woowz.wml.lib.Info;
+import org.woowz.wml.lib.Items;
+import org.woowz.wml.tests.Test;
 
 @Mod(Wml.MODID)
 public class Wml {
 
-    public static final String MODID = "wml";
+    public static final String MODID = Info.ModID;
     private static final Logger LOGGER = LogUtils.getLogger();
 
     public Wml() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
-        modEventBus.addListener(this::commonSetup);
+        /*Регистрация предметов*/
+        Items.Install(modEventBus);
 
+        modEventBus.addListener(this::commonSetup);
         MinecraftForge.EVENT_BUS.register(this);
 
         modEventBus.addListener(this::addCreative);
+
+        /*Запуск теста*/
+        if(Test.RunTest){
+            Test.RunTests();
+        }
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
