@@ -2,6 +2,8 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/org.woowz.woowzmoddinglibrarytest.main.iml" filepath="$PROJECT_DIR$/.idea/modules/org.woowz.woowzmoddinglibrarytest.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/org.woowz.woowzmoddinglibrarytest.test.iml" filepath="$PROJECT_DIR$/.idea/modules/org.woowz.woowzmoddinglibrarytest.test.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/woowzmoddinglibrary.main.iml" filepath="$PROJECT_DIR$/.idea/modules/woowzmoddinglibrary.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/woowzmoddinglibrary.test.iml" filepath="$PROJECT_DIR$/.idea/modules/woowzmoddinglibrary.test.iml" />
     </modules>
