@@ -1,14 +1,5 @@
 package org.woowz.wml;
 
-import com.mojang.logging.LogUtils;
-import net.minecraft.client.Minecraft;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.material.Material;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.CreativeModeTabEvent;
@@ -19,35 +10,19 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
-import org.slf4j.Logger;
 import org.woowz.wml.lib.Info;
 import org.woowz.wml.lib.Items;
-import org.woowz.wml.tests.Test;
+import org.woowz.wml.lib.WoowzLib;
+import org.woowz.wml.lib.objects.WMLMod;
 
 @Mod(Wml.MODID)
 public class Wml {
 
     public static final String MODID = Info.ModID;
-    private static final Logger LOGGER = LogUtils.getLogger();
 
     public Wml() {
-        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
-
-        /*Регистрация предметов*/
-        Items.Install(modEventBus);
-
-        modEventBus.addListener(this::commonSetup);
-        MinecraftForge.EVENT_BUS.register(this);
-
-        modEventBus.addListener(this::addCreative);
-
-        /*Запуск теста*/
-        if(Test.RunTest){
-            Test.RunTests();
-        }
+        WMLMod WmlMod = new WMLMod(MODID,this,FMLJavaModLoadingContext.get());
+        WoowzLib.CreateMod(WmlMod);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
